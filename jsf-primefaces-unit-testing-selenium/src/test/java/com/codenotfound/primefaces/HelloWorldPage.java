@@ -1,40 +1,57 @@
 package com.codenotfound.primefaces;
 
+import java.time.Duration;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import com.codenotfound.PageObject;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class HelloWorldPage extends PageObject {
+/** The Hello World page, as the tests see it. Only this class knows the ids of the elements. */
+public class HelloWorldPage {
 
-  @FindBy(id = "hello-world-form:first-name")
-  private WebElement firstNameInput;
+  private static final By FIRST_NAME = By.id("helloworld-form:first-name");
+  private static final By LAST_NAME = By.id("helloworld-form:last-name");
+  private static final By SUBMIT = By.id("helloworld-form:submit");
+  private static final By GREETING = By.id("helloworld-form:greeting");
 
-  @FindBy(id = "hello-world-form:last-name")
-  private WebElement lastNameInput;
+  private final WebDriver driver;
 
-  @FindBy(id = "hello-world-form:submit")
-  private WebElement submitButton;
-
-  @FindBy(id = "hello-world-form:greeting")
-  private WebElement greetingOutput;
-
-  public HelloWorldPage(WebDriver driver) {
-    super(driver);
+  private HelloWorldPage(WebDriver driver) {
+    this.driver = driver;
   }
 
-  public void submit(String firstName, String lastName) {
-    // set the input fields
-    firstNameInput.sendKeys(firstName);
-    lastNameInput.sendKeys(lastName);
-    // submit the form
-    submitButton.submit();
-    // refresh the output field
-    PageFactory.initElements(driver, this);
+  public static HelloWorldPage open(WebDriver driver, String baseUrl) {
+    driver.get(baseUrl + "/helloworld.xhtml");
+    return new HelloWorldPage(driver);
   }
 
-  public String getGreeting() {
-    return greetingOutput.getAttribute("textContent");
+  public String getFirstName() {
+    return driver.findElement(FIRST_NAME).getDomProperty("value");
+  }
+
+  public String getLastName() {
+    return driver.findElement(LAST_NAME).getDomProperty("value");
+  }
+
+  public HelloWorldPage enterName(String firstName, String lastName) {
+    type(FIRST_NAME, firstName);
+    type(LAST_NAME, lastName);
+    return this;
+  }
+
+  /** Clicks Submit and returns the greeting, as soon as the dialog shows it. */
+  public String submit() {
+    driver.findElement(SUBMIT).click();
+    return new WebDriverWait(driver, Duration.ofSeconds(5))
+        .until(ExpectedConditions.visibilityOfElementLocated(GREETING))
+        .getText();
+  }
+
+  private void type(By field, String text) {
+    WebElement input = driver.findElement(field);
+    input.clear();
+    input.sendKeys(text);
   }
 }

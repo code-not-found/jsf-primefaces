@@ -535,6 +535,6 @@ The result is a successful build:
 
 In this tutorial you learned how to build a login with a servlet filter and the HTTP session, how to register the filter for some URLs with Spring Boot, how to protect against session fixation and how to redirect the Ajax requests of PrimeFaces.
 
-The next tutorial, the [PrimeFaces Selenium Testing Example](../jsf-primefaces-unit-testing-selenium/README.md), shows how to test PrimeFaces pages with Selenium and page objects.
+The next tutorial, the [PrimeFaces Selenium Testing Example](../jsf-primefaces-unit-testing-selenium/README.md), shows how to keep Selenium tests of PrimeFaces pages readable with page objects.
 
 If you found this sample useful or have a question you would like to ask, [open an issue or start a discussion on GitHub](https://github.com/code-not-found/jsf-primefaces/issues).

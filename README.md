@@ -51,7 +51,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [PrimeFaces Automated Testing with Selenium](jsf-primefaces-unit-testing-selenium/README.md) | Test a PrimeFaces page through a browser with Selenium WebDriver and page objects | Being updated |
+| [PrimeFaces Selenium Testing Example](jsf-primefaces-unit-testing-selenium/README.md) | Keep browser tests readable with a page object, and save a screenshot when a test fails | Up to date |
 
 ### Deployment
 

@@ -25,6 +25,7 @@
     <module>jsf-primefaces-datatable-mysql</module>
     <module>jsf-primefaces-spring-security</module>
     <module>jsf-login-servlet-filter</module>
+    <module>jsf-primefaces-unit-testing-selenium</module>
   </modules>
 
 </project>
