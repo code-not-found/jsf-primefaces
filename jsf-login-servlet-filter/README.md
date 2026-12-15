@@ -255,6 +255,9 @@ public class LoginFilter extends HttpFilter {
 * `getSession(false)` returns the session without creating one. When the session has a `user`, the filter calls `chain.doFilter()`, so the `FacesServlet` shows the page.
 * Otherwise, the filter redirects to the login page.
 
+> [!WARNING]
+> Keep the login page outside the URL patterns of the filter. With `urlPatterns = "/*"`, the filter also guards `/login.xhtml`, and redirects the request for the login page to the login page again, endlessly. We tried it: Chrome gives up with `ERR_TOO_MANY_REDIRECTS`. The same goes for the CSS and JavaScript of PrimeFaces under `/jakarta.faces.resource/`, which the login page needs before anyone is logged in.
+
 PrimeFaces sends Ajax requests, for example when you click the `Logout` button. The JavaScript of Faces expects an XML answer to an Ajax request, a `partial-response`. It doesn't follow a normal redirect, so after a session timeout, a click on a button would do nothing at all. We tried this by leaving out the Ajax part of the filter: the test of the Ajax request failed, as the browser stayed on the home page. An Ajax request of Faces has the header `Faces-Request: partial/ajax`. For those requests, the filter sends a `partial-response` with a `redirect`, which the JavaScript of Faces follows.
 
 ## Create the Pages
