@@ -338,7 +338,7 @@ Enter a first and last name and click `Submit`. The dialog shows the greeting:
 The page uses Saga, the default PrimeFaces theme. The [PrimeFaces Themes Example](../jsf-primefaces-themes/README.md) shows how to change it.
 
 > [!NOTE]
-> The root URL, [http://localhost:8080/](http://localhost:8080/), returns a `404 Not Found`, as there is no page called `index.xhtml`. The [PrimeFaces Welcome Page Redirect Example](../jsf-primefaces-welcome-page-redirect/README.md) fixes that.
+> The root URL, [http://localhost:8080/](http://localhost:8080/), returns a `404 Not Found`: the embedded Tomcat doesn't know which page to show there. The [PrimeFaces Welcome Page Redirect Example](../jsf-primefaces-welcome-page-redirect/README.md) fixes that.
 
 Stop the application with `Ctrl+C`.
 

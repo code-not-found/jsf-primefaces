@@ -19,6 +19,7 @@
 
   <modules>
     <module>jsf-primefaces-hello-world</module>
+    <module>jsf-primefaces-welcome-page-redirect</module>
   </modules>
 
 </project>
