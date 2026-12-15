@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="PrimeFaces on Open Liberty Example">
+
+  <!-- only the features that the application needs: Jakarta Faces, which also enables CDI,
+    Servlet and Expression Language -->
+  <featureManager>
+    <feature>faces-4.1</feature>
+  </featureManager>
+
+  <!-- the HTTP port, 9080 unless the Maven property liberty.var.http.port overrides it -->
+  <variable name="http.port" defaultValue="9080" />
+  <httpEndpoint id="defaultHttpEndpoint" httpPort="${http.port}" httpsPort="-1" />
+
+  <webApplication location="jsf-primefaces-open-liberty.war" contextRoot="/jsf-primefaces-open-liberty" />
+</server>

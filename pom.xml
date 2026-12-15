@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    Aggregator used to build and analyze all tutorials in one go (CI, Sonar).
+    It is NOT a parent: every tutorial is a standalone Maven project that can be
+    copied and built on its own.
+  -->
+  <groupId>com.codenotfound</groupId>
+  <artifactId>jsf-primefaces-tutorials</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>jsf-primefaces-tutorials</name>
+  <description>PrimeFaces for Jakarta Faces tutorials</description>
+  <url>https://github.com/code-not-found/jsf-primefaces</url>
+
+  <modules>
+    <module>jsf-primefaces-hello-world</module>
+    <module>jsf-primefaces-welcome-page-redirect</module>
+    <module>jsf-primefaces-themes</module>
+    <module>jsf-primefaces-datatable</module>
+    <module>jsf-primefaces-datatable-mysql</module>
+    <module>jsf-primefaces-spring-security</module>
+    <module>jsf-login-servlet-filter</module>
+    <module>jsf-primefaces-unit-testing-selenium</module>
+    <module>jsf-primefaces-standalone-tomcat</module>
+    <module>jsf-primefaces-apache-tomcat</module>
+    <module>jsf-primefaces-jetty</module>
+    <module>jsf-primefaces-wildfly</module>
+    <module>jsf-primefaces-open-liberty</module>
+  </modules>
+
+</project>

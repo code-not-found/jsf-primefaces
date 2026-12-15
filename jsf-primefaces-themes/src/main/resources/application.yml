@@ -1,3 +1,9 @@
-jsf:
-  primefaces: 
-    theme: bootstrap
+joinfaces:
+  primefaces:
+    # the theme of all PrimeFaces components, see the list of themes in the README
+    theme: bootstrap4-blue-light
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

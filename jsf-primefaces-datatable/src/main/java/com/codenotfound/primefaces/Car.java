@@ -1,15 +1,13 @@
 package com.codenotfound.primefaces;
 
-import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-@Entity(name = "Car")
-public class Car implements Serializable {
-
-  private static final long serialVersionUID = 1L;
+@Entity
+public class Car {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,48 +15,29 @@ public class Car implements Serializable {
 
   private String brand;
 
+  // YEAR is a keyword in SQL, so the column gets another name
+  @Column(name = "model_year")
   private int year;
 
   private String color;
 
-  public Car() {}
-
-  public Car(Long id, String brand, int year, String color) {
-    this.id = id;
-    this.brand = brand;
-    this.year = year;
-    this.color = color;
+  protected Car() {
+    // for JPA
   }
 
   public Long getId() {
     return id;
   }
 
-  public void setId(Long id) {
-    this.id = id;
-  }
-
   public String getBrand() {
     return brand;
-  }
-
-  public void setBrand(String brand) {
-    this.brand = brand;
   }
 
   public int getYear() {
     return year;
   }
 
-  public void setYear(int year) {
-    this.year = year;
-  }
-
   public String getColor() {
     return color;
-  }
-
-  public void setColor(String color) {
-    this.color = color;
   }
 }

@@ -1,22 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-  xmlns:h="http://java.sun.com/jsf/html"
-  xmlns:ui="http://java.sun.com/jsf/facelets"
-  xmlns:p="http://primefaces.org/ui">
+  xmlns:h="jakarta.faces.html"
+  xmlns:p="primefaces">
 
 <h:head>
   <title>Unsecured</title>
 </h:head>
 
 <h:body>
-
-  <p:panel id="unsecured-message" header="Unsecured">
-    <p>This page is not secured and can be used to display
-      information to users that do not have login credentials.</p>
+  <p:panel id="unsecured" header="Unsecured">
+    <p>This page is not secured, so everyone can see it without logging in.</p>
+    <p><h:link outcome="/secured/home.xhtml" value="The home page, which needs a login" /></p>
   </p:panel>
-
-  <ui:include src="/WEB-INF/template/links.xhtml" />
-
 </h:body>
 </html>

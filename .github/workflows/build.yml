@@ -1,0 +1,88 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.gitignore'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and analyze
+    runs-on: ubuntu-latest
+    env:
+      # not available for pull requests from forks: the Sonar analysis is skipped then
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, needed by Sonar to blame code and detect new code
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      - name: Download Maven (wrapper, with retries)
+        # The wrapper's download of Maven fails now and then on the runners (cause still unknown).
+        # setup-java caches the download, but only after a successful job, so this mostly hits the
+        # first run after a wrapper version change. Verbose output shows the actual error.
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          for delay in 0 30 60 120; do
+            sleep "$delay"
+            ./mvnw -B -v && exit 0
+          done
+          exit 1
+
+      - name: Build and test (with JaCoCo coverage)
+        run: >
+          ./mvnw -B -ntp
+          org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent
+          verify
+          org.jacoco:jacoco-maven-plugin:0.8.16:report
+
+      - name: Analyze with SonarQube Cloud
+        if: env.SONAR_TOKEN != ''
+        # - coverage.exclusions: the Spring Boot main() methods are never run by the tests, and the
+        #   CI scripts have no tests. The deployment tutorials run in a server (Tomcat, Jetty,
+        #   WildFly, Open Liberty) that their integration tests start in a JVM of its own, which
+        #   JaCoCo doesn't measure. Their code is the Hello World code, which is covered there.
+        # - cpd.exclusions: every tutorial is a standalone copy that builds on the previous one, so
+        #   the code is duplicated between tutorials on purpose
+        # - issue.ignore.multicriteria: the Spring Security tutorial has two demo users in an
+        #   in-memory user store, with the BCrypt hashes of their example passwords (1234 and 5678)
+        #   in the code, so readers can log in. Sonar flags those as hard-coded credentials
+        #   (java:S6437) and as leaked secrets (secrets:S8215)
+        run: >
+          ./mvnw -B -ntp
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=code-not-found
+          -Dsonar.projectKey=code-not-found_jsf-primefaces
+          -Dsonar.coverage.exclusions=**/*Application.java,.github/**,jsf-primefaces-standalone-tomcat/**,jsf-primefaces-apache-tomcat/**,jsf-primefaces-jetty/**,jsf-primefaces-wildfly/**,jsf-primefaces-open-liberty/**
+          -Dsonar.cpd.exclusions=**/*
+          -Dsonar.issue.ignore.multicriteria=demousers1,demousers2
+          -Dsonar.issue.ignore.multicriteria.demousers1.ruleKey=java:S6437
+          -Dsonar.issue.ignore.multicriteria.demousers1.resourceKey=jsf-primefaces-spring-security/src/main/java/com/codenotfound/primefaces/SecurityConfig.java
+          -Dsonar.issue.ignore.multicriteria.demousers2.ruleKey=secrets:S8215
+          -Dsonar.issue.ignore.multicriteria.demousers2.resourceKey=jsf-primefaces-spring-security/src/main/java/com/codenotfound/primefaces/SecurityConfig.java

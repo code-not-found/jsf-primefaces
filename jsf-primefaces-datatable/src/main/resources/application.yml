@@ -1,0 +1,9 @@
+spring:
+  jpa:
+    # run data.sql after Hibernate has created the tables
+    defer-datasource-initialization: true
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
