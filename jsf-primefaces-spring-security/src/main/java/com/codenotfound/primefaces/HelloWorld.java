@@ -1,35 +1,17 @@
 package com.codenotfound.primefaces;
 
-import javax.inject.Named;
-import org.springframework.security.core.Authentication;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Named;
+
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @Named
+@RequestScoped
 public class HelloWorld {
 
-  private String firstName = "";
-  private String lastName = "";
-
-  public String getFirstName() {
-    return firstName;
-  }
-
-  public void setFirstName(String firstName) {
-    this.firstName = firstName;
-  }
-
-  public String getLastName() {
-    return lastName;
-  }
-
-  public void setLastName(String lastName) {
-    this.lastName = lastName;
-  }
-
   public String showGreeting() {
-    Authentication authentication =
-        SecurityContextHolder.getContext().getAuthentication();
-
-    return "Hello " + authentication.getName() + "!";
+    // the user who is logged in, as Spring Security keeps it for the current request
+    String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+    return "Hello " + userName + "!";
   }
 }

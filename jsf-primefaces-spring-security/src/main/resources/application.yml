@@ -1,0 +1,11 @@
+server:
+  servlet:
+    # Tomcat only passes a request through the filters when a servlet handles it. The default
+    # servlet handles the URLs that the FacesServlet doesn't, such as /logout, so that Spring
+    # Security also sees these requests.
+    register-default-servlet: true
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

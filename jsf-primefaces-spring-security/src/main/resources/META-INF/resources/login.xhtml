@@ -1,30 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-  xmlns:h="http://java.sun.com/jsf/html"
-  xmlns:f="http://xmlns.jcp.org/jsf/core"
-  xmlns:p="http://primefaces.org/ui"
-  xmlns:pe="http://primefaces.org/ui/extensions">
+  xmlns:h="jakarta.faces.html"
+  xmlns:p="primefaces">
 
 <h:head>
   <title>Login</title>
-  <h:outputStylesheet name="/css/login.css" />
 </h:head>
 
 <h:body>
-  <h:form prependId="false">
+  <!-- prependId="false" keeps the names of the fields username and password, as Spring Security
+    expects them, instead of login-form:username and login-form:password -->
+  <h:form id="login-form" prependId="false">
+    <input type="hidden" name="#{_csrf.parameterName}" value="#{_csrf.token}" />
 
-    <p:panelGrid columns="1" styleClass="ui-fluid center ui-noborder">
-      <h2>Please login</h2>
+    <p:panel header="Please log in">
+      <h:panelGrid columns="1">
+        <p:staticMessage id="error" severity="error" summary="Login failed!"
+          rendered="#{param.error != null}" />
+        <p:staticMessage id="logged-out" severity="info" summary="You have been logged out."
+          rendered="#{param.logout != null}" />
 
-      <p:outputLabel value="Login failed!" styleClass="red"
-        rendered="${!empty param['error']}" />
+        <p:inputText id="username" placeholder="User name" />
+        <p:password id="password" placeholder="Password" />
 
-      <p:inputText id="username" placeholder="User name" />
-      <p:password id="password" placeholder="Password" />
-
-      <p:commandButton value="Login" ajax="false" />
-    </p:panelGrid>
+        <p:commandButton id="login" value="Login" ajax="false" />
+      </h:panelGrid>
+    </p:panel>
 
   </h:form>
 </h:body>

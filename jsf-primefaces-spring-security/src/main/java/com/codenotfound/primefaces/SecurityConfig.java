@@ -1,33 +1,45 @@
 package com.codenotfound.primefaces;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
 
-@EnableWebSecurity
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+@Configuration
+public class SecurityConfig {
 
-  @Override
-  protected void configure(HttpSecurity http) throws Exception {
-    // require all requests to be authenticated except for the resources
-    http.authorizeRequests().antMatchers("/javax.faces.resource/**")
-        .permitAll().anyRequest().authenticated();
-    // login
-    http.formLogin().loginPage("/login.xhtml").permitAll()
-        .failureUrl("/login.xhtml?error=true");
-    // logout
-    http.logout().logoutSuccessUrl("/login.xhtml");
-    // not needed as JSF 2.2 is implicitly protected against CSRF
-    http.csrf().disable();
+  @Bean
+  public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+    return http
+        // every page needs a logged-in user, except the resources (CSS, JavaScript) of Faces
+        .authorizeHttpRequests(authorize -> authorize
+            .requestMatchers("/jakarta.faces.resource/**").permitAll()
+            .anyRequest().authenticated())
+        // our own login page, which anyone may see
+        .formLogin(form -> form
+            .loginPage("/login.xhtml")
+            .failureUrl("/login.xhtml?error")
+            .permitAll())
+        .logout(logout -> logout
+            .logoutSuccessUrl("/login.xhtml?logout")
+            .permitAll())
+        .build();
   }
 
-  @Autowired
-  public void configureGlobal(AuthenticationManagerBuilder auth)
-      throws Exception {
-    auth.inMemoryAuthentication().withUser("john.doe")
-        .password("{noop}1234").roles("USER").and()
-        .withUser("jane.doe").password("{noop}5678").roles("ADMIN");
+  @Bean
+  public UserDetailsService userDetailsService() {
+    // the passwords are 1234 and 5678, stored as BCrypt hashes
+    return new InMemoryUserDetailsManager(
+        User.withUsername("john.doe")
+            .password("{bcrypt}$2a$10$EvnfdX/XQUae4pPyKbXQveIq9AdQ79AMuTsMThnbRAoqvbxy6GmYq")
+            .roles("USER")
+            .build(),
+        User.withUsername("jane.doe")
+            .password("{bcrypt}$2a$10$Ffxqr2rX7MBePK3Bn/jBuuL/GFMmJTAnaUaJs1MfKO4VaQMltzQa2")
+            .roles("ADMIN")
+            .build());
   }
 }
