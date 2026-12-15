@@ -25,12 +25,6 @@ public class Car {
     // for JPA
   }
 
-  public Car(String brand, int year, String color) {
-    this.brand = brand;
-    this.year = year;
-    this.color = color;
-  }
-
   public Long getId() {
     return id;
   }

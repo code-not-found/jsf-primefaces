@@ -84,7 +84,7 @@ The `pom.xml` is the one of the [PrimeFaces Hello World Example](../jsf-primefac
 
 The `Car` class is a JPA **entity**: `@Entity` maps it to the `car` table, and each `Car` object is a row in it. `@Id` marks the primary key, and `@GeneratedValue` lets the database generate it.
 
-We can't use a Java record here: JPA needs a no-argument constructor and fields that it can set. The constructor is `protected`, so only JPA uses it, and there are no setters, as the table only shows the cars.
+We can't use a Java record here: JPA needs a no-argument constructor and fields that it can set. The constructor is `protected`, so only JPA uses it. There are no setters and no other constructor: the cars come from a SQL script and the table only shows them.
 
 ```java
 package com.codenotfound.primefaces;
@@ -112,12 +112,6 @@ public class Car {
 
   protected Car() {
     // for JPA
-  }
-
-  public Car(String brand, int year, String color) {
-    this.brand = brand;
-    this.year = year;
-    this.color = color;
   }
 
   public Long getId() {

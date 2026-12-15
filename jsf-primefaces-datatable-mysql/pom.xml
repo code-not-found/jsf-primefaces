@@ -100,14 +100,15 @@
   <profiles>
     <profile>
       <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
-        being loaded dynamically (and the class data sharing warning it causes) and the use of
-        sun.misc.Unsafe by libraries (options exist as of Java 24) -->
+        being loaded dynamically (and the class data sharing warning it causes), the use of
+        sun.misc.Unsafe by libraries (options exist as of Java 24) and the native access of JNA,
+        which Testcontainers uses to talk to Docker -->
       <id>quiet-tests</id>
       <activation>
         <jdk>[24,)</jdk>
       </activation>
       <properties>
-        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED</argLine>
       </properties>
     </profile>
   </profiles>
