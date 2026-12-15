@@ -9,11 +9,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -25,6 +25,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
     properties = "logging.level.org.openqa.selenium.devtools=ERROR")
 class CarsViewTest {
 
+  private static final String ROWS = "[id='cars-form:cars_data'] > tr";
   private static final int YEAR = 2;
   private static final int BRAND = 3;
 
@@ -52,35 +53,36 @@ class CarsViewTest {
 
   @Test
   void testNextPageShowsTheOtherCars() {
-    driver.findElement(By.cssSelector(".ui-paginator-next")).click();
+    updateTable(() -> driver.findElement(By.cssSelector(".ui-paginator-next")).click());
 
-    waitUntilColumn(BRAND, List.of("Renault", "Renault", "BMW", "Fiat", "Renault"));
+    assertThat(column(BRAND)).containsExactly("Renault", "Renault", "BMW", "Fiat", "Renault");
   }
 
   @Test
   void testFilterByBrand() {
-    driver.findElement(By.id("cars-form:cars:brand:filter")).sendKeys("Renault");
+    updateTable(() -> driver.findElement(By.id("cars-form:cars:brand:filter")).sendKeys("Renault"));
 
-    waitUntilColumn(YEAR, List.of("1997", "1967", "1986", "1972"));
+    assertThat(column(BRAND)).containsOnly("Renault");
+    assertThat(column(YEAR)).containsExactly("1997", "1967", "1986", "1972");
   }
 
   @Test
   void testSortByYear() {
-    driver.findElement(By.id("cars-form:cars:year")).click();
+    updateTable(() -> driver.findElement(By.id("cars-form:cars:year")).click());
 
-    waitUntilColumn(YEAR, List.of("1962", "1967", "1970", "1972", "1986"));
+    assertThat(column(YEAR)).containsExactly("1962", "1967", "1970", "1972", "1986");
   }
 
   /** The texts of a column of the rows on the current page (1 is the first column). */
   private List<String> column(int index) {
-    return driver.findElements(By.cssSelector("[id='cars-form:cars_data'] > tr > td:nth-child("
-        + index + ")")).stream().map(WebElement::getText).toList();
+    return driver.findElements(By.cssSelector(ROWS + " > td:nth-child(" + index + ")")).stream()
+        .map(WebElement::getText).toList();
   }
 
-  /** Waits until the table, which is updated with Ajax, shows the expected column. */
-  private void waitUntilColumn(int index, List<String> expected) {
-    new WebDriverWait(driver, Duration.ofSeconds(5))
-        .ignoring(StaleElementReferenceException.class)
-        .until(d -> column(index).equals(expected));
+  /** Runs the action and waits until the table rows are replaced by the Ajax update. */
+  private void updateTable(Runnable action) {
+    WebElement firstRow = driver.findElement(By.cssSelector(ROWS));
+    action.run();
+    new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.stalenessOf(firstRow));
   }
 }
