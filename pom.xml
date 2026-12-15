@@ -18,6 +18,7 @@
   <url>https://github.com/code-not-found/jsf-primefaces</url>
 
   <modules>
+    <module>jsf-primefaces-hello-world</module>
   </modules>
 
 </project>
