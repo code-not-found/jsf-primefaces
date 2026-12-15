@@ -31,7 +31,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | --- | --- | --- |
 | [PrimeFaces Hello World Example](jsf-primefaces-hello-world/README.md) | Build a page with PrimeFaces components, run it with Spring Boot and JoinFaces, and test it with Selenium | Up to date |
 | [PrimeFaces Welcome Page Redirect Example](jsf-primefaces-welcome-page-redirect/README.md) | Show your start page when a user opens the root URL, by adding a welcome file to the embedded Tomcat | Up to date |
-| [PrimeFaces Themes Example](jsf-primefaces-themes/README.md) | Change the look of all components with a PrimeFaces theme | Being updated |
+| [PrimeFaces Themes Example](jsf-primefaces-themes/README.md) | Change the look of all components with one of the PrimeFaces themes, such as Bootstrap | Up to date |
 
 ### Data
 

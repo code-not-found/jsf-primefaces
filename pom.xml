@@ -20,6 +20,7 @@
   <modules>
     <module>jsf-primefaces-hello-world</module>
     <module>jsf-primefaces-welcome-page-redirect</module>
+    <module>jsf-primefaces-themes</module>
   </modules>
 
 </project>
