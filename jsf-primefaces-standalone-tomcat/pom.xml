@@ -147,6 +147,19 @@
               <goal>stop</goal>
             </goals>
           </execution>
+          <!-- ./mvnw package cargo:run uses the default ports of Tomcat instead -->
+          <execution>
+            <id>default-cli</id>
+            <configuration>
+              <configuration>
+                <properties>
+                  <cargo.servlet.port>8080</cargo.servlet.port>
+                  <cargo.rmi.port>8005</cargo.rmi.port>
+                  <cargo.tomcat.ajp.port>8009</cargo.tomcat.ajp.port>
+                </properties>
+              </configuration>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
       <!-- runs the integration tests (*IT classes) against the application on Tomcat -->

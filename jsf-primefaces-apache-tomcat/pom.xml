@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.codenotfound</groupId>
@@ -7,71 +8,220 @@
   <version>0.0.1-SNAPSHOT</version>
   <packaging>war</packaging>
 
-  <name>JSF - PrimeFaces Hello World Example using Apache Tomcat and Maven</name>
-  <url>https://www.codenotfound.com/jsf-primefaces-hello-world-example-apache-tomcat.html</url>
+  <name>jsf-primefaces-apache-tomcat</name>
+  <description>PrimeFaces on Apache Tomcat Example</description>
+  <url>https://github.com/code-not-found/jsf-primefaces/tree/master/jsf-primefaces-apache-tomcat</url>
 
   <properties>
+    <java.version>25</java.version>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <java.version>1.8</java.version>
 
-    <servlet.version>3.1.0</servlet.version>
-    <jsf.version>2.2.15</jsf.version>
-    <primefaces.version>6.1</primefaces.version>
+    <mojarra.version>4.1.23</mojarra.version>
+    <weld.version>6.0.5.Final</weld.version>
+    <primefaces.version>16.0.5</primefaces.version>
+    <tomcat.version>11.0.30</tomcat.version>
 
-    <maven-compiler-plugin.version>3.7.0</maven-compiler-plugin.version>
-    <tomcat7-maven-plugin.version>2.2</tomcat7-maven-plugin.version>
+    <junit.version>6.1.3</junit.version>
+    <assertj.version>3.27.7</assertj.version>
+    <selenium.version>4.55.0</selenium.version>
+
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
+    <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
+    <cargo-maven3-plugin.version>1.10.30</cargo-maven3-plugin.version>
   </properties>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-bom</artifactId>
+        <version>${selenium.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
-    <!-- Servlet -->
+    <!-- Tomcat is a servlet container: it doesn't provide Jakarta Faces and CDI, so the WAR
+      contains them -->
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
-      <version>${servlet.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <!-- JSF -->
-    <dependency>
-      <groupId>com.sun.faces</groupId>
-      <artifactId>jsf-api</artifactId>
-      <version>${jsf.version}</version>
-      <scope>compile</scope>
+      <groupId>org.glassfish</groupId>
+      <artifactId>jakarta.faces</artifactId>
+      <version>${mojarra.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.sun.faces</groupId>
-      <artifactId>jsf-impl</artifactId>
-      <version>${jsf.version}</version>
-      <scope>compile</scope>
+      <groupId>org.jboss.weld.servlet</groupId>
+      <artifactId>weld-servlet-shaded</artifactId>
+      <version>${weld.version}</version>
     </dependency>
-    <!-- PrimeFaces -->
     <dependency>
       <groupId>org.primefaces</groupId>
       <artifactId>primefaces</artifactId>
       <version>${primefaces.version}</version>
     </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-chrome-driver</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-support</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
+    <!-- the name of the WAR file, and so the context path on Tomcat -->
+    <finalName>${project.artifactId}</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>${maven-compiler-plugin.version}</version>
-        <configuration>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
-        </configuration>
       </plugin>
-      <!-- tomcat7-maven-plugin -->
       <plugin>
-        <groupId>org.apache.tomcat.maven</groupId>
-        <artifactId>tomcat7-maven-plugin</artifactId>
-        <version>${tomcat7-maven-plugin.version}</version>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>${maven-war-plugin.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven-surefire-plugin.version}</version>
+      </plugin>
+      <!-- picks free ports for the Tomcat of the integration test -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>${build-helper-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>reserve-ports</id>
+            <phase>pre-integration-test</phase>
+            <goals>
+              <goal>reserve-network-port</goal>
+            </goals>
+            <configuration>
+              <portNames>
+                <portName>tomcat.http.port</portName>
+                <portName>tomcat.shutdown.port</portName>
+                <portName>tomcat.ajp.port</portName>
+              </portNames>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- installs Apache Tomcat, deploys the WAR on it and starts it before the integration test,
+        and stops it afterwards -->
+      <plugin>
+        <groupId>org.codehaus.cargo</groupId>
+        <artifactId>cargo-maven3-plugin</artifactId>
+        <version>${cargo-maven3-plugin.version}</version>
         <configuration>
-          <port>9090</port>
-          <path>/codenotfound</path>
+          <container>
+            <containerId>tomcat11x</containerId>
+            <artifactInstaller>
+              <groupId>org.apache.tomcat</groupId>
+              <artifactId>tomcat</artifactId>
+              <version>${tomcat.version}</version>
+            </artifactInstaller>
+            <!-- the log of Tomcat and the application, instead of the Maven output -->
+            <output>${project.build.directory}/cargo/tomcat.log</output>
+          </container>
+          <configuration>
+            <properties>
+              <cargo.servlet.port>${tomcat.http.port}</cargo.servlet.port>
+              <cargo.rmi.port>${tomcat.shutdown.port}</cargo.rmi.port>
+              <cargo.tomcat.ajp.port>${tomcat.ajp.port}</cargo.tomcat.ajp.port>
+              <!-- the options that the startup scripts of Tomcat (catalina.sh, catalina.bat) set,
+                which Cargo doesn't use: for the memory leak detection and the native library -->
+              <cargo.jvmargs>
+                --add-opens=java.base/java.lang=ALL-UNNAMED
+                --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+                --add-opens=java.base/java.io=ALL-UNNAMED
+                --add-opens=java.base/java.util=ALL-UNNAMED
+                --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+                --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+                --enable-native-access=ALL-UNNAMED
+              </cargo.jvmargs>
+            </properties>
+          </configuration>
+        </configuration>
+        <executions>
+          <execution>
+            <id>start-tomcat</id>
+            <phase>pre-integration-test</phase>
+            <goals>
+              <goal>start</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>stop-tomcat</id>
+            <phase>post-integration-test</phase>
+            <goals>
+              <goal>stop</goal>
+            </goals>
+          </execution>
+          <!-- ./mvnw package cargo:run uses the default ports of Tomcat instead -->
+          <execution>
+            <id>default-cli</id>
+            <configuration>
+              <configuration>
+                <properties>
+                  <cargo.servlet.port>8080</cargo.servlet.port>
+                  <cargo.rmi.port>8005</cargo.rmi.port>
+                  <cargo.tomcat.ajp.port>8009</cargo.tomcat.ajp.port>
+                </properties>
+              </configuration>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- runs the integration tests (*IT classes) against the application on Tomcat -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>${maven-failsafe-plugin.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <systemPropertyVariables>
+            <app.url>http://localhost:${tomcat.http.port}/${project.build.finalName}</app.url>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
     </plugins>
   </build>
+
 </project>

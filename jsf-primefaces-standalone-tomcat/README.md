@@ -223,6 +223,19 @@ The `pom.xml` starts from the one of the Hello World example. These are the diff
               <goal>stop</goal>
             </goals>
           </execution>
+          <!-- ./mvnw package cargo:run uses the default ports of Tomcat instead -->
+          <execution>
+            <id>default-cli</id>
+            <configuration>
+              <configuration>
+                <properties>
+                  <cargo.servlet.port>8080</cargo.servlet.port>
+                  <cargo.rmi.port>8005</cargo.rmi.port>
+                  <cargo.tomcat.ajp.port>8009</cargo.tomcat.ajp.port>
+                </properties>
+              </configuration>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
       <!-- runs the integration tests (*IT classes) against the application on Tomcat -->
@@ -346,7 +359,7 @@ Enter a first and last name and click `Submit`. The dialog shows the greeting:
 Stop Tomcat with `Ctrl+C`.
 
 > [!TIP]
-> You don't have to install Tomcat to try the WAR. `./mvnw package cargo:run -Dtomcat.http.port=8080 -Dtomcat.shutdown.port=8005 -Dtomcat.ajp.port=8009` lets the Cargo plugin, which the test uses, download Tomcat, deploy the WAR and start it on port 8080 until you press `Ctrl+C`. The ports are needed because they only get a value when the integration test runs. `java -jar target/jsf-primefaces-standalone-tomcat.war` starts the application on its embedded Tomcat instead, at [http://localhost:8080/helloworld.xhtml](http://localhost:8080/helloworld.xhtml).
+> You don't have to install Tomcat to try the WAR. `./mvnw package cargo:run` lets the Cargo plugin, which the test uses, download Tomcat, deploy the WAR and start it on port 8080 until you press `Ctrl+C`. `java -jar target/jsf-primefaces-standalone-tomcat.war` starts the application on its embedded Tomcat instead, at [http://localhost:8080/helloworld.xhtml](http://localhost:8080/helloworld.xhtml).
 
 ## Test on Tomcat
 
@@ -361,6 +374,7 @@ Some details of the Cargo configuration:
 
 * The startup scripts of Tomcat (`catalina.sh` and `catalina.bat`) pass a few JVM options to Java, which Cargo doesn't use. Without them, Tomcat logs warnings on Java 25: when it loads its native library (`--enable-native-access`), and when it stops an application, as it can't look into the JDK internals to find memory leaks (`--add-opens`). `cargo.jvmargs` adds the same options as the scripts.
 * `output` writes the log of Tomcat, including the log of the application, to `target/cargo/tomcat.log` instead of the Maven output. Look there when the test fails.
+* The execution with the id `default-cli` holds the configuration for a goal that you start from the command line, such as `./mvnw package cargo:run`. It replaces the reserved ports, which only get a value when the integration test runs, by the usual ports of Tomcat.
 
 The `HelloWorldIT` is the first test of the Hello World example, with a few changes:
 

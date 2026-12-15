@@ -164,7 +164,7 @@ In the plugins section, you'll find the [Spring Boot Maven Plugin](https://docs.
 </project>
 ```
 
-The `quiet-tests` profile at the bottom is not needed for PrimeFaces. On Java 24 and newer it passes a few JVM options to the tests, which hide warnings that are not caused by our code. The profile only activates on Java 24 and newer, as older versions don't know these options. All examples in this repository contain it.
+The `quiet-tests` profile at the bottom is not needed for PrimeFaces. On Java 24 and newer it passes a few JVM options to the tests, which hide warnings that are not caused by our code. The profile only activates on Java 24 and newer, as older versions don't know these options. All Spring Boot examples in this repository contain it.
 
 ## Spring Boot Setup
 

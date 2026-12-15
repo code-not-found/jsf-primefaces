@@ -1,8 +1,10 @@
 package com.codenotfound.primefaces;
 
-import javax.faces.bean.ManagedBean;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Named;
 
-@ManagedBean
+@Named
+@RequestScoped
 public class HelloWorld {
 
   private String firstName = "John";

@@ -27,6 +27,7 @@
     <module>jsf-login-servlet-filter</module>
     <module>jsf-primefaces-unit-testing-selenium</module>
     <module>jsf-primefaces-standalone-tomcat</module>
+    <module>jsf-primefaces-apache-tomcat</module>
   </modules>
 
 </project>
