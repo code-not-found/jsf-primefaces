@@ -371,12 +371,15 @@ The `LoginFilterTest` starts the application on a free port and uses a headless 
 
 The login and logout buttons send Ajax requests, after which Faces redirects the browser. The test waits (at most 5 seconds) until the browser shows the URL of the next page.
 
+Chrome checks the passwords that you log in with against the passwords that are known from data breaches. After a login with such a password, like `1234`, it shows a "Change your password" dialog, which blocks all clicks on the page, also in headless mode. Clicks on `Logout` then do nothing. The `profile.password_manager_leak_detection` preference turns that check off.
+
 ```java
 package com.codenotfound.primefaces;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -407,7 +410,12 @@ class LoginFilterTest {
   @BeforeEach
   void setUp() {
     // Chrome without a window, so the test also runs on a build server
-    driver = new ChromeDriver(new ChromeOptions().addArguments("--headless"));
+    ChromeOptions options = new ChromeOptions().addArguments("--headless");
+    // after a login with a password that is known from data breaches, such as 1234, Chrome
+    // shows a "Change your password" dialog, which blocks all clicks on the page
+    options.setExperimentalOption("prefs",
+        Map.of("profile.password_manager_leak_detection", false));
+    driver = new ChromeDriver(options);
     wait = new WebDriverWait(driver, Duration.ofSeconds(5));
   }
 

@@ -3,11 +3,13 @@ package com.codenotfound.primefaces;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -32,7 +34,12 @@ class SecurityTest {
   @BeforeEach
   void setUp() {
     // Chrome without a window, so the test also runs on a build server
-    driver = new ChromeDriver(new ChromeOptions().addArguments("--headless"));
+    ChromeOptions options = new ChromeOptions().addArguments("--headless");
+    // after a login with a password that is known from data breaches, such as 1234, Chrome
+    // shows a "Change your password" dialog, which blocks all clicks on the page
+    options.setExperimentalOption("prefs",
+        Map.of("profile.password_manager_leak_detection", false));
+    driver = new ChromeDriver(options);
   }
 
   @AfterEach
@@ -103,11 +110,16 @@ class SecurityTest {
     clickAndWaitForNextPage(By.id("login"));
   }
 
-  /** Clicks a button that submits a form, and waits until the browser shows the next page. */
+  /** Clicks a button that submits a form, and waits until the browser has loaded the next page. */
   private void clickAndWaitForNextPage(By button) {
     WebElement element = driver.findElement(button);
     element.click();
-    new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.stalenessOf(element));
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    // the old page is gone...
+    wait.until(ExpectedConditions.stalenessOf(element));
+    // ...and the new one is loaded, with the scripts that set up the PrimeFaces components
+    wait.until(d -> "complete".equals(
+        ((JavascriptExecutor) d).executeScript("return document.readyState")));
   }
 
   private String url(String path) {

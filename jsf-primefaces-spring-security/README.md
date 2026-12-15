@@ -329,7 +329,9 @@ The `SecurityTest` starts the application on a free port and uses a headless Chr
 * `testWrongPasswordShowsError()` logs in with a wrong password.
 * `testLogout()` logs out and checks that the page needs a login again.
 
-A click on `Login` or `Logout` sends a form and loads the next page. `click()` can return before the browser has loaded the next page, so `clickAndWaitForNextPage()` waits until the button of the old page is gone.
+A click on `Login` or `Logout` sends a form and loads the next page. `click()` can return before the browser has loaded the next page, so `clickAndWaitForNextPage()` waits until the button of the old page is gone, and then until the new page is loaded (`document.readyState` is `complete`). The second wait matters for the `Greet me` button: PrimeFaces sets up the dialog with a script that runs when the HTML of the page is loaded, and a click before that does nothing.
+
+Chrome checks the passwords that you log in with against the passwords that are known from data breaches. After a login with such a password, like `1234`, it shows a "Change your password" dialog, which blocks all clicks on the page, also in headless mode. Clicks on `Greet me` and `Logout` then do nothing. The `profile.password_manager_leak_detection` preference turns that check off.
 
 ```java
 package com.codenotfound.primefaces;
@@ -337,11 +339,13 @@ package com.codenotfound.primefaces;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -366,7 +370,12 @@ class SecurityTest {
   @BeforeEach
   void setUp() {
     // Chrome without a window, so the test also runs on a build server
-    driver = new ChromeDriver(new ChromeOptions().addArguments("--headless"));
+    ChromeOptions options = new ChromeOptions().addArguments("--headless");
+    // after a login with a password that is known from data breaches, such as 1234, Chrome
+    // shows a "Change your password" dialog, which blocks all clicks on the page
+    options.setExperimentalOption("prefs",
+        Map.of("profile.password_manager_leak_detection", false));
+    driver = new ChromeDriver(options);
   }
 
   @AfterEach
@@ -437,11 +446,16 @@ class SecurityTest {
     clickAndWaitForNextPage(By.id("login"));
   }
 
-  /** Clicks a button that submits a form, and waits until the browser shows the next page. */
+  /** Clicks a button that submits a form, and waits until the browser has loaded the next page. */
   private void clickAndWaitForNextPage(By button) {
     WebElement element = driver.findElement(button);
     element.click();
-    new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.stalenessOf(element));
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    // the old page is gone...
+    wait.until(ExpectedConditions.stalenessOf(element));
+    // ...and the new one is loaded, with the scripts that set up the PrimeFaces components
+    wait.until(d -> "complete".equals(
+        ((JavascriptExecutor) d).executeScript("return document.readyState")));
   }
 
   private String url(String path) {

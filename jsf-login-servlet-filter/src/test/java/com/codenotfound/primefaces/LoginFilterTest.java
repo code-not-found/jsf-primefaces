@@ -3,6 +3,7 @@ package com.codenotfound.primefaces;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,7 +34,12 @@ class LoginFilterTest {
   @BeforeEach
   void setUp() {
     // Chrome without a window, so the test also runs on a build server
-    driver = new ChromeDriver(new ChromeOptions().addArguments("--headless"));
+    ChromeOptions options = new ChromeOptions().addArguments("--headless");
+    // after a login with a password that is known from data breaches, such as 1234, Chrome
+    // shows a "Change your password" dialog, which blocks all clicks on the page
+    options.setExperimentalOption("prefs",
+        Map.of("profile.password_manager_leak_detection", false));
+    driver = new ChromeDriver(options);
     wait = new WebDriverWait(driver, Duration.ofSeconds(5));
   }
 
