@@ -26,6 +26,7 @@
     <module>jsf-primefaces-spring-security</module>
     <module>jsf-login-servlet-filter</module>
     <module>jsf-primefaces-unit-testing-selenium</module>
+    <module>jsf-primefaces-standalone-tomcat</module>
   </modules>
 
 </project>

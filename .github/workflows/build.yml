@@ -64,7 +64,9 @@ jobs:
       - name: Analyze with SonarQube Cloud
         if: env.SONAR_TOKEN != ''
         # - coverage.exclusions: the Spring Boot main() methods are never run by the tests, and the
-        #   CI scripts have no tests
+        #   CI scripts have no tests. The deployment tutorials run in a server (Tomcat, Jetty,
+        #   WildFly, Open Liberty) that their integration tests start in a JVM of its own, which
+        #   JaCoCo doesn't measure. Their code is the Hello World code, which is covered there.
         # - cpd.exclusions: every tutorial is a standalone copy that builds on the previous one, so
         #   the code is duplicated between tutorials on purpose
         run: >
@@ -73,5 +75,5 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.organization=code-not-found
           -Dsonar.projectKey=code-not-found_jsf-primefaces
-          -Dsonar.coverage.exclusions=**/*Application.java,.github/**
+          -Dsonar.coverage.exclusions=**/*Application.java,.github/**,jsf-primefaces-standalone-tomcat/**,jsf-primefaces-apache-tomcat/**,jsf-primefaces-jetty/**,jsf-primefaces-wildfly/**,jsf-primefaces-open-liberty/**
           -Dsonar.cpd.exclusions=**/*
