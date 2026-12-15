@@ -59,7 +59,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | --- | --- | --- |
 | [PrimeFaces on a Standalone Tomcat](jsf-primefaces-standalone-tomcat/README.md) | Package a Spring Boot and JoinFaces application as a WAR and deploy it on an external Tomcat | Up to date |
 | [PrimeFaces on Apache Tomcat](jsf-primefaces-apache-tomcat/README.md) | Run a plain Jakarta Faces application, without Spring Boot, on Apache Tomcat | Up to date |
-| [PrimeFaces on Jetty](jsf-primefaces-jetty/README.md) | Run a plain Jakarta Faces application on Jetty | Being updated |
+| [PrimeFaces on Jetty](jsf-primefaces-jetty/README.md) | Run a plain Jakarta Faces application on Jetty | Up to date |
 | [PrimeFaces on WildFly](jsf-primefaces-wildfly/README.md) | Run a plain Jakarta Faces application on WildFly, which provides Faces itself | Being updated |
 | PrimeFaces on Open Liberty | Run a plain Jakarta Faces application on Open Liberty (replaces the WebSphere Application Server tutorial) | Being added |
 

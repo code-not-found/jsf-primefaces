@@ -28,6 +28,7 @@
     <module>jsf-primefaces-unit-testing-selenium</module>
     <module>jsf-primefaces-standalone-tomcat</module>
     <module>jsf-primefaces-apache-tomcat</module>
+    <module>jsf-primefaces-jetty</module>
   </modules>
 
 </project>
