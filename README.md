@@ -45,7 +45,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [PrimeFaces Spring Security Example](jsf-primefaces-spring-security/README.md) | Protect your pages with a PrimeFaces login page, roles and CSRF protection from Spring Security | Up to date |
-| [Jakarta Faces Login Servlet Filter Example](jsf-login-servlet-filter/README.md) | Protect your pages with a servlet filter and a session-scoped bean | Being updated |
+| [PrimeFaces Login Servlet Filter Example](jsf-login-servlet-filter/README.md) | Protect your pages with a servlet filter and the HTTP session, without a security framework | Up to date |
 
 ### Testing
 

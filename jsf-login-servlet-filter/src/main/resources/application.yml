@@ -1,3 +1,4 @@
-server:
-  context-path: /codenotfound
-  port: 9090
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
