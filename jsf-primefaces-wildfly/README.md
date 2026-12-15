@@ -387,7 +387,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 class HelloWorldIT {
 
-  // the URL of the application on Tomcat, which the Failsafe plugin passes on (see pom.xml)
+  // the URL of the application on WildFly, which the Failsafe plugin passes on (see pom.xml)
   private static final String APP_URL = System.getProperty("app.url");
 
   // a field, as Java only keeps the level of a logger as long as the logger is referenced

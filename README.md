@@ -61,7 +61,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | [PrimeFaces on Apache Tomcat](jsf-primefaces-apache-tomcat/README.md) | Run a plain Jakarta Faces application, without Spring Boot, on Apache Tomcat | Up to date |
 | [PrimeFaces on Jetty](jsf-primefaces-jetty/README.md) | Run a plain Jakarta Faces application on Jetty | Up to date |
 | [PrimeFaces on WildFly](jsf-primefaces-wildfly/README.md) | Run a plain Jakarta Faces application on WildFly, which provides Faces itself | Up to date |
-| PrimeFaces on Open Liberty | Run a plain Jakarta Faces application on Open Liberty (replaces the WebSphere Application Server tutorial) | Being added |
+| [PrimeFaces on Open Liberty](jsf-primefaces-open-liberty/README.md) | Run a plain Jakarta Faces application on Open Liberty, and pick up code changes while it runs with dev mode | Up to date |
 
 ## Requirements
 

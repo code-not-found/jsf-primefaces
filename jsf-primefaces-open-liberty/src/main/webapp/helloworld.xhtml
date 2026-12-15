@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:p="primefaces">
+
+<h:head>
+  <title>PrimeFaces Hello World Example</title>
+</h:head>
+
+<h:body>
+  <h:form id="helloworld-form">
+
+    <p:panel header="PrimeFaces Hello World Example">
+      <h:panelGrid columns="2">
+        <p:outputLabel for="first-name" value="First name:" />
+        <p:inputText id="first-name" value="#{helloWorld.firstName}" />
+
+        <p:outputLabel for="last-name" value="Last name:" />
+        <p:inputText id="last-name" value="#{helloWorld.lastName}" />
+
+        <p:commandButton id="submit" value="Submit"
+          update="greeting" oncomplete="PF('greetingDialog').show()" />
+      </h:panelGrid>
+    </p:panel>
+
+    <p:dialog id="greeting-dialog" header="Greeting" widgetVar="greetingDialog"
+      modal="true" resizable="false">
+      <h:outputText id="greeting" value="#{helloWorld.showGreeting()}" />
+    </p:dialog>
+
+  </h:form>
+</h:body>
+</html>
