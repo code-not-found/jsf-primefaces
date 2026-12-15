@@ -1,12 +1,14 @@
-server:
-  context-path: /codenotfound
-  port: 9090
-
 spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/cnf
-    username: codenotfound
-    password: p455w0rd
+  sql:
+    init:
+      # also run schema.sql and data.sql on a database that isn't embedded
+      mode: always
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      # check that the entities match the tables that schema.sql creates
+      ddl-auto: validate
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

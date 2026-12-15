@@ -22,6 +22,7 @@
     <module>jsf-primefaces-welcome-page-redirect</module>
     <module>jsf-primefaces-themes</module>
     <module>jsf-primefaces-datatable</module>
+    <module>jsf-primefaces-datatable-mysql</module>
   </modules>
 
 </project>
