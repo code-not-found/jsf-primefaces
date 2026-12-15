@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Testcontainers starts MySQL before Spring Boot configures the logging, so the levels in the
+  application.yml don't apply yet. This file sets the same levels from the start, with the console
+  output of Spring Boot. -->
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml" />
+
+  <root level="WARN">
+    <appender-ref ref="CONSOLE" />
+  </root>
+  <logger name="com.codenotfound" level="INFO" />
+</configuration>

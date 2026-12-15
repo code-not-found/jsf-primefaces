@@ -38,7 +38,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [PrimeFaces DataTable Example](jsf-primefaces-datatable/README.md) | Show database rows in a sortable, filterable, paged DataTable with Spring Data JPA | Up to date |
-| [PrimeFaces DataTable with MySQL Example](jsf-primefaces-datatable-mysql/README.md) | Use the same DataTable with MySQL, tested with Testcontainers | Being updated |
+| [PrimeFaces DataTable with MySQL Example](jsf-primefaces-datatable-mysql/README.md) | Show the DataTable with the data in MySQL, started with Docker Compose and tested with Testcontainers | Up to date |
 
 ### Security
 
