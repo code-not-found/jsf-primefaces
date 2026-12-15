@@ -10,9 +10,6 @@ Hands-on tutorials that get you up and running with [PrimeFaces](https://www.pri
 
 Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and a test that proves it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Most tutorials run on **Spring Boot 4.2** with [JoinFaces](https://github.com/joinfaces/joinfaces), the deployment tutorials show a plain Jakarta Faces application on Tomcat, Jetty, WildFly and Open Liberty. Everything is built and tested on every change with **Java 25**.
 
-> [!NOTE]
-> These tutorials are being updated from JSF 2.2 and Spring Boot 1.5/2.1 to Jakarta Faces 4.1, PrimeFaces 16 and Spring Boot 4.2. The *Status* column shows which ones are done.
-
 ## What is PrimeFaces?
 
 [Jakarta Faces](https://jakarta.ee/specifications/faces/) is the component-based web framework of Jakarta EE: you build pages from components in Facelets (`.xhtml`) files and bind them to Java beans.
@@ -27,41 +24,41 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ### Basics
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [PrimeFaces Hello World Example](jsf-primefaces-hello-world/README.md) | Build a page with PrimeFaces components, run it with Spring Boot and JoinFaces, and test it with Selenium | Up to date |
-| [PrimeFaces Welcome Page Redirect Example](jsf-primefaces-welcome-page-redirect/README.md) | Show your start page when a user opens the root URL, by adding a welcome file to the embedded Tomcat | Up to date |
-| [PrimeFaces Themes Example](jsf-primefaces-themes/README.md) | Change the look of all components with one of the PrimeFaces themes, such as Bootstrap | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [PrimeFaces Hello World Example](jsf-primefaces-hello-world/README.md) | Build a page with PrimeFaces components, run it with Spring Boot and JoinFaces, and test it with Selenium |
+| [PrimeFaces Welcome Page Redirect Example](jsf-primefaces-welcome-page-redirect/README.md) | Show your start page when a user opens the root URL, by adding a welcome file to the embedded Tomcat |
+| [PrimeFaces Themes Example](jsf-primefaces-themes/README.md) | Change the look of all components with one of the PrimeFaces themes, such as Bootstrap |
 
 ### Data
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [PrimeFaces DataTable Example](jsf-primefaces-datatable/README.md) | Show database rows in a sortable, filterable, paged DataTable with Spring Data JPA | Up to date |
-| [PrimeFaces DataTable with MySQL Example](jsf-primefaces-datatable-mysql/README.md) | Show the DataTable with the data in MySQL, started with Docker Compose and tested with Testcontainers | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [PrimeFaces DataTable Example](jsf-primefaces-datatable/README.md) | Show database rows in a sortable, filterable, paged DataTable with Spring Data JPA |
+| [PrimeFaces DataTable with MySQL Example](jsf-primefaces-datatable-mysql/README.md) | Show the DataTable with the data in MySQL, started with Docker Compose and tested with Testcontainers |
 
 ### Security
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [PrimeFaces Spring Security Example](jsf-primefaces-spring-security/README.md) | Protect your pages with a PrimeFaces login page, roles and CSRF protection from Spring Security | Up to date |
-| [PrimeFaces Login Servlet Filter Example](jsf-login-servlet-filter/README.md) | Protect your pages with a servlet filter and the HTTP session, without a security framework | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [PrimeFaces Spring Security Example](jsf-primefaces-spring-security/README.md) | Protect your pages with a PrimeFaces login page, roles and CSRF protection from Spring Security |
+| [PrimeFaces Login Servlet Filter Example](jsf-login-servlet-filter/README.md) | Protect your pages with a servlet filter and the HTTP session, without a security framework |
 
 ### Testing
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [PrimeFaces Selenium Testing Example](jsf-primefaces-unit-testing-selenium/README.md) | Keep browser tests readable with a page object, and save a screenshot when a test fails | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [PrimeFaces Selenium Testing Example](jsf-primefaces-unit-testing-selenium/README.md) | Keep browser tests readable with a page object, and save a screenshot when a test fails |
 
 ### Deployment
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [PrimeFaces on a Standalone Tomcat](jsf-primefaces-standalone-tomcat/README.md) | Package a Spring Boot and JoinFaces application as a WAR and deploy it on an external Tomcat | Up to date |
-| [PrimeFaces on Apache Tomcat](jsf-primefaces-apache-tomcat/README.md) | Run a plain Jakarta Faces application, without Spring Boot, on Apache Tomcat | Up to date |
-| [PrimeFaces on Jetty](jsf-primefaces-jetty/README.md) | Run a plain Jakarta Faces application on Jetty | Up to date |
-| [PrimeFaces on WildFly](jsf-primefaces-wildfly/README.md) | Run a plain Jakarta Faces application on WildFly, which provides Faces itself | Up to date |
-| [PrimeFaces on Open Liberty](jsf-primefaces-open-liberty/README.md) | Run a plain Jakarta Faces application on Open Liberty, and pick up code changes while it runs with dev mode | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [PrimeFaces on a Standalone Tomcat](jsf-primefaces-standalone-tomcat/README.md) | Package a Spring Boot and JoinFaces application as a WAR and deploy it on an external Tomcat |
+| [PrimeFaces on Apache Tomcat](jsf-primefaces-apache-tomcat/README.md) | Run a plain Jakarta Faces application, without Spring Boot, on Apache Tomcat |
+| [PrimeFaces on Jetty](jsf-primefaces-jetty/README.md) | Run a plain Jakarta Faces application on Jetty |
+| [PrimeFaces on WildFly](jsf-primefaces-wildfly/README.md) | Run a plain Jakarta Faces application on WildFly, which provides Faces itself |
+| [PrimeFaces on Open Liberty](jsf-primefaces-open-liberty/README.md) | Run a plain Jakarta Faces application on Open Liberty, and pick up code changes while it runs with dev mode |
 
 ## Requirements
 
