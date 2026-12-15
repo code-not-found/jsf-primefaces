@@ -18,7 +18,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <mojarra.version>4.1.23</mojarra.version>
-    <weld.version>6.0.5.Final</weld.version>
+    <weld.version>7.0.1.Final</weld.version>
     <primefaces.version>16.0.5</primefaces.version>
     <tomcat.version>11.0.30</tomcat.version>
 
