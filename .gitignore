@@ -1,28 +1,35 @@
-*.class
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.ear
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-
-# Maven #
+# Maven
 target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.next
-release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
 
-# Eclipse #
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Eclipse and Spring Tools
 .classpath
 .project
 .settings/
+.factorypath
+.springBeans
+.sts4-cache/
+bin/
 
-# Logs #
-*.log
-*.log.*
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# Sonar
+.scannerwork/
+.sonar/
+
+# OS
+.DS_Store
+Thumbs.db
