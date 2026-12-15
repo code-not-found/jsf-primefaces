@@ -69,6 +69,10 @@ jobs:
         #   JaCoCo doesn't measure. Their code is the Hello World code, which is covered there.
         # - cpd.exclusions: every tutorial is a standalone copy that builds on the previous one, so
         #   the code is duplicated between tutorials on purpose
+        # - issue.ignore.multicriteria: the Spring Security tutorial has two demo users in an
+        #   in-memory user store, with the BCrypt hashes of their example passwords (1234 and 5678)
+        #   in the code, so readers can log in. Sonar flags those as hard-coded credentials
+        #   (java:S6437) and as leaked secrets (secrets:S8215)
         run: >
           ./mvnw -B -ntp
           org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
@@ -77,3 +81,8 @@ jobs:
           -Dsonar.projectKey=code-not-found_jsf-primefaces
           -Dsonar.coverage.exclusions=**/*Application.java,.github/**,jsf-primefaces-standalone-tomcat/**,jsf-primefaces-apache-tomcat/**,jsf-primefaces-jetty/**,jsf-primefaces-wildfly/**,jsf-primefaces-open-liberty/**
           -Dsonar.cpd.exclusions=**/*
+          -Dsonar.issue.ignore.multicriteria=demousers1,demousers2
+          -Dsonar.issue.ignore.multicriteria.demousers1.ruleKey=java:S6437
+          -Dsonar.issue.ignore.multicriteria.demousers1.resourceKey=jsf-primefaces-spring-security/src/main/java/com/codenotfound/primefaces/SecurityConfig.java
+          -Dsonar.issue.ignore.multicriteria.demousers2.ruleKey=secrets:S8215
+          -Dsonar.issue.ignore.multicriteria.demousers2.resourceKey=jsf-primefaces-spring-security/src/main/java/com/codenotfound/primefaces/SecurityConfig.java
