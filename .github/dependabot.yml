@@ -9,6 +9,11 @@ updates:
     groups:
       maven-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Weld 7 implements CDI 5.0; these modules are a Jakarta EE 11 stack (CDI 4.1), so they
+      # stay on Weld 6.0.x. Patch updates of 6.0.x still come through.
+      - dependency-name: "org.jboss.weld.servlet:*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
