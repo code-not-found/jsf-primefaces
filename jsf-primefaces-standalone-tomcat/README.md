@@ -82,7 +82,7 @@ The `pom.xml` starts from the one of the Hello World example. These are the diff
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -340,7 +340,7 @@ Tomcat unpacks the WAR, deploys it and starts Spring Boot. The log shows both, b
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T12:26:12.459+01:00  INFO 22412 --- [           main] c.c.p.SpringPrimeFacesApplication        : Started SpringPrimeFacesApplication in 2.478 seconds (process running for 9.688)
 15-Dec-2026 12:26:17.019 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [C:\tools\apache-tomcat-11.0.27\webapps\jsf-primefaces-standalone-tomcat.war] has finished in [12,954] ms
@@ -460,10 +460,10 @@ The result is a successful build, in which Cargo starts Tomcat, the test checks 
 [INFO] Reserved port 62703 for tomcat.ajp.port
 [INFO] --- cargo:1.10.30:start (start-tomcat) @ jsf-primefaces-standalone-tomcat ---
 [INFO] Resolved container artifact org.codehaus.cargo:cargo-core-container-tomcat:jar:1.10.30 for container tomcat11x
-[INFO] Tomcat 11.0.27 starting...
+[INFO] Tomcat 11.0.30 starting...
 [WARNING] The Tomcat embedded container does not support changing any of the logging-related properties. Please set these in the host JVM, or use an installed local container instead.
 [INFO] Deploying [D:\repos\jsf-primefaces\jsf-primefaces-standalone-tomcat\target\jsf-primefaces-standalone-tomcat.war] to [D:\repos\jsf-primefaces\jsf-primefaces-standalone-tomcat\target\cargo\configurations\tomcat11x\webapps]...
-[INFO] Tomcat 11.0.27 started on port [62701]
+[INFO] Tomcat 11.0.30 started on port [62701]
 [INFO] --- failsafe:3.6.1:integration-test (default) @ jsf-primefaces-standalone-tomcat ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
 [INFO]  T E S T S
@@ -472,8 +472,8 @@ The result is a successful build, in which Cargo starts Tomcat, the test checks 
 [INFO] Results:
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 [INFO] --- cargo:1.10.30:stop (stop-tomcat) @ jsf-primefaces-standalone-tomcat ---
-[INFO] Tomcat 11.0.27 is stopping...
-[INFO] Tomcat 11.0.27 is stopped
+[INFO] Tomcat 11.0.30 is stopping...
+[INFO] Tomcat 11.0.30 is stopped
 [INFO] --- failsafe:3.6.1:verify (default) @ jsf-primefaces-standalone-tomcat ---
 [INFO] BUILD SUCCESS
 ```
