@@ -85,7 +85,7 @@ In the plugins section, you'll find the [Spring Boot Maven Plugin](https://docs.
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -320,7 +320,7 @@ Maven compiles the code and starts the application on an embedded Tomcat on port
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T08:28:24.822+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : Starting SpringPrimeFacesApplication using Java 25.0.5.1 with PID 22240 (D:\repos\jsf-primefaces\jsf-primefaces-hello-world\target\classes started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
 2026-12-15T08:28:24.824+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : No active profile set, falling back to 1 default profile: "default"
@@ -450,7 +450,7 @@ The result is a successful build, in which the test fills in the form in Chrome 
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T08:29:20.137+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : Starting HelloWorldTest using Java 25.0.5.1 with PID 21164 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
 2026-12-15T08:29:20.139+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : No active profile set, falling back to 1 default profile: "default"

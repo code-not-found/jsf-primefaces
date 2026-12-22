@@ -208,7 +208,7 @@ The result is a successful build:
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T08:41:56.574+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : Starting WelcomePageTest using Java 25.0.5.1 with PID 6304 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-welcome-page-redirect)
 2026-12-15T08:41:56.576+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : No active profile set, falling back to 1 default profile: "default"
