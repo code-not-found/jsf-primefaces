@@ -526,7 +526,7 @@ The result is a successful build:
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v4.2.1)
-2026-12-15T12:06:00.423+01:00  INFO 10980 --- [           main] c.c.primefaces.LoginFilterTest           : Starting LoginFilterTest using Java 25.0.5.1 with PID 10980 (started by Wim in D:\repos\jsf-primefaces\jsf-login-servlet-filter)
+2026-12-15T12:06:00.423+01:00  INFO 10980 --- [           main] c.c.primefaces.LoginFilterTest           : Starting LoginFilterTest using Java 25.0.5.1 with PID 10980 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-login-servlet-filter)
 2026-12-15T12:06:00.424+01:00  INFO 10980 --- [           main] c.c.primefaces.LoginFilterTest           : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T12:06:05.274+01:00  INFO 10980 --- [           main] c.c.primefaces.LoginFilterTest           : Started LoginFilterTest in 5.066 seconds (process running for 5.882)
 2026-12-15T12:06:06.858+01:00  INFO 10980 --- [o-auto-1-exec-1] c.codenotfound.primefaces.UserManager    : login successful for 'john.doe'

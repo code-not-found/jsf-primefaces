@@ -210,7 +210,7 @@ The result is a successful build:
 
  :: Spring Boot ::                (v4.2.1)
 
-2026-12-15T08:41:56.574+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : Starting WelcomePageTest using Java 25.0.5.1 with PID 6304 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-welcome-page-redirect)
+2026-12-15T08:41:56.574+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : Starting WelcomePageTest using Java 25.0.5.1 with PID 6304 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-welcome-page-redirect)
 2026-12-15T08:41:56.576+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T08:42:01.657+01:00  INFO 6304 --- [           main] c.c.primefaces.WelcomePageTest           : Started WelcomePageTest in 5.295 seconds (process running for 6.101)
 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.295 s -- in com.codenotfound.primefaces.WelcomePageTest
