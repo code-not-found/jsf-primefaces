@@ -191,7 +191,7 @@ To run the tests, execute the following command:
 The result is a successful build:
 
 ```text
-2026-12-15T08:49:04.569+01:00  INFO 18632 --- [           main] com.codenotfound.primefaces.ThemeTest    : Starting ThemeTest using Java 25.0.5.1 with PID 18632 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-themes)
+2026-12-15T08:49:04.569+01:00  INFO 18632 --- [           main] com.codenotfound.primefaces.ThemeTest    : Starting ThemeTest using Java 25.0.5.1 with PID 18632 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-themes)
 2026-12-15T08:49:04.571+01:00  INFO 18632 --- [           main] com.codenotfound.primefaces.ThemeTest    : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T08:49:10.558+01:00  INFO 18632 --- [           main] com.codenotfound.primefaces.ThemeTest    : Started ThemeTest in 6.206 seconds (process running for 7.037)
 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.881 s -- in com.codenotfound.primefaces.ThemeTest

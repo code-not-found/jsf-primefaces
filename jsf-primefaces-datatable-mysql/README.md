@@ -282,12 +282,12 @@ The result is a successful build:
 [INFO] Running com.codenotfound.primefaces.CarsViewTest
 Dec 15, 2026 11:36:15 AM io.opentelemetry.api.GlobalOpenTelemetry maybeAutoConfigureAndSetGlobal
 INFO: AutoConfiguredOpenTelemetrySdk found on classpath but automatic configuration is disabled. To enable, run your JVM with -Dotel.java.global-autoconfigure.enabled=true
-2026-12-15T11:36:23.701+01:00  INFO 27180 --- [           main] c.codenotfound.primefaces.CarsViewTest   : Starting CarsViewTest using Java 25.0.5.1 with PID 27180 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-datatable-mysql)
+2026-12-15T11:36:23.701+01:00  INFO 27180 --- [           main] c.codenotfound.primefaces.CarsViewTest   : Starting CarsViewTest using Java 25.0.5.1 with PID 27180 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-datatable-mysql)
 2026-12-15T11:36:23.705+01:00  INFO 27180 --- [           main] c.codenotfound.primefaces.CarsViewTest   : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T11:36:33.010+01:00  INFO 27180 --- [           main] c.codenotfound.primefaces.CarsViewTest   : Started CarsViewTest in 9.526 seconds (process running for 20.429)
 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.41 s -- in com.codenotfound.primefaces.CarsViewTest
 [INFO] Running com.codenotfound.primefaces.DockerComposeTest
-2026-12-15T11:36:39.251+01:00  INFO 27180 --- [           main] c.c.primefaces.DockerComposeTest         : Starting DockerComposeTest using Java 25.0.5.1 with PID 27180 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-datatable-mysql)
+2026-12-15T11:36:39.251+01:00  INFO 27180 --- [           main] c.c.primefaces.DockerComposeTest         : Starting DockerComposeTest using Java 25.0.5.1 with PID 27180 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-datatable-mysql)
 2026-12-15T11:36:39.252+01:00  INFO 27180 --- [           main] c.c.primefaces.DockerComposeTest         : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T11:36:42.377+01:00  INFO 27180 --- [           main] c.c.primefaces.DockerComposeTest         : Started DockerComposeTest in 3.147 seconds (process running for 29.796)
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.388 s -- in com.codenotfound.primefaces.DockerComposeTest

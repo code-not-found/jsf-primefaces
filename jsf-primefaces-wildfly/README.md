@@ -327,7 +327,7 @@ INFO: WFLYSRV0050: WildFly 42.0.1.Final (WildFly Core 34.0.1.Final) stopped in 3
 While Galleon installs WildFly, it starts WildFly once for a moment, to write its configuration file, `standalone.xml`. These are the lines of WildFly before the `run` goal starts; the `SLF4J(W)` lines are a side effect of it, and don't affect the server. The log of WildFly itself follows after the `run` goal. These are the most important lines:
 
 ```text
-[INFO] JAVA_HOME : C:\Users\Wim\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.5.10002-hotspot
+[INFO] JAVA_HOME : C:\Users\CodeNotFound\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.5.10002-hotspot
 [INFO] JBOSS_HOME: D:\repos\jsf-primefaces\jsf-primefaces-wildfly\target\server
 [INFO] STANDALONE server is starting up.
 13:16:36,308 INFO  [org.jboss.as] (MSC service thread 1-3) WFLYSRV0049: WildFly 42.0.1.Final (WildFly Core 34.0.1.Final) starting
@@ -446,7 +446,7 @@ The result is a successful build, in which Maven installs and starts WildFly, de
 [INFO] XNIO version 3.8.16.Final
 [INFO] XNIO NIO Implementation Version 3.8.16.Final
 [INFO] ELY00001: WildFly Elytron version 2.9.4.Final
-[INFO] JAVA_HOME : C:\Users\Wim\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.5.10002-hotspot
+[INFO] JAVA_HOME : C:\Users\CodeNotFound\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.5.10002-hotspot
 [INFO] JBOSS_HOME: D:\repos\jsf-primefaces\jsf-primefaces-wildfly\target\server
 [INFO] JAVA_OPTS : -Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djava.awt.headless=true -Djboss.modules.system.pkgs=org.jboss.byteman --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-modules=java.se
 [INFO] STANDALONE server is starting up.

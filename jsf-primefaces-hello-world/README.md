@@ -322,7 +322,7 @@ Maven compiles the code and starts the application on an embedded Tomcat on port
 
  :: Spring Boot ::                (v4.2.1)
 
-2026-12-15T08:28:24.822+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : Starting SpringPrimeFacesApplication using Java 25.0.5.1 with PID 22240 (D:\repos\jsf-primefaces\jsf-primefaces-hello-world\target\classes started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
+2026-12-15T08:28:24.822+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : Starting SpringPrimeFacesApplication using Java 25.0.5.1 with PID 22240 (D:\repos\jsf-primefaces\jsf-primefaces-hello-world\target\classes started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
 2026-12-15T08:28:24.824+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T08:28:28.260+01:00  INFO 22240 --- [           main] c.c.p.SpringPrimeFacesApplication        : Started SpringPrimeFacesApplication in 3.703 seconds (process running for 3.937)
 ```
@@ -452,7 +452,7 @@ The result is a successful build, in which the test fills in the form in Chrome 
 
  :: Spring Boot ::                (v4.2.1)
 
-2026-12-15T08:29:20.137+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : Starting HelloWorldTest using Java 25.0.5.1 with PID 21164 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
+2026-12-15T08:29:20.137+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : Starting HelloWorldTest using Java 25.0.5.1 with PID 21164 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-hello-world)
 2026-12-15T08:29:20.139+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T08:29:25.469+01:00  INFO 21164 --- [           main] c.c.primefaces.HelloWorldTest            : Started HelloWorldTest in 5.589 seconds (process running for 6.545)
 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.368 s -- in com.codenotfound.primefaces.HelloWorldTest

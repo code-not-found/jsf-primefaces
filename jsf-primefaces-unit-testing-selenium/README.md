@@ -278,7 +278,7 @@ The result is a successful build:
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v4.2.1)
-2026-12-15T12:11:11.104+01:00  INFO 20040 --- [           main] c.c.primefaces.HelloWorldTest            : Starting HelloWorldTest using Java 25.0.5.1 with PID 20040 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-unit-testing-selenium)
+2026-12-15T12:11:11.104+01:00  INFO 20040 --- [           main] c.c.primefaces.HelloWorldTest            : Starting HelloWorldTest using Java 25.0.5.1 with PID 20040 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-unit-testing-selenium)
 2026-12-15T12:11:11.106+01:00  INFO 20040 --- [           main] c.c.primefaces.HelloWorldTest            : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T12:11:16.571+01:00  INFO 20040 --- [           main] c.c.primefaces.HelloWorldTest            : Started HelloWorldTest in 5.679 seconds (process running for 6.498)
 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.04 s -- in com.codenotfound.primefaces.HelloWorldTest

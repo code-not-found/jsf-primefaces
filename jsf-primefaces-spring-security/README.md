@@ -480,7 +480,7 @@ The result is a successful build:
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v4.2.1)
-2026-12-15T11:59:32.604+01:00  INFO 29596 --- [           main] c.codenotfound.primefaces.SecurityTest   : Starting SecurityTest using Java 25.0.5.1 with PID 29596 (started by Wim in D:\repos\jsf-primefaces\jsf-primefaces-spring-security)
+2026-12-15T11:59:32.604+01:00  INFO 29596 --- [           main] c.codenotfound.primefaces.SecurityTest   : Starting SecurityTest using Java 25.0.5.1 with PID 29596 (started by CodeNotFound in D:\repos\jsf-primefaces\jsf-primefaces-spring-security)
 2026-12-15T11:59:32.606+01:00  INFO 29596 --- [           main] c.codenotfound.primefaces.SecurityTest   : No active profile set, falling back to 1 default profile: "default"
 2026-12-15T11:59:37.990+01:00  INFO 29596 --- [           main] c.codenotfound.primefaces.SecurityTest   : Started SecurityTest in 5.601 seconds (process running for 6.415)
 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.58 s -- in com.codenotfound.primefaces.SecurityTest
