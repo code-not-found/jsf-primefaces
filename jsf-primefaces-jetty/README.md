@@ -1,5 +1,7 @@
 # PrimeFaces on Jetty Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-jetty/)._
+
 This guide walks you through the process of running a [PrimeFaces](https://www.primefaces.org/) application for [Jakarta Faces](https://jakarta.ee/specifications/faces/4.1/) on [Eclipse Jetty](https://jetty.org/), with the Jetty Maven plugin. It is the application of the [PrimeFaces on Apache Tomcat Example](../jsf-primefaces-apache-tomcat/README.md), without Spring Boot, on another servlet container.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the Hello World page as a plain Jakarta EE web application, and r
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

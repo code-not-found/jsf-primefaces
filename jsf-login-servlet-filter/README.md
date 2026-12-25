@@ -1,5 +1,7 @@
 # PrimeFaces Login Servlet Filter Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-login-servlet-filter/)._
+
 This guide walks you through the process of building a login for a [PrimeFaces](https://www.primefaces.org/) application with a [servlet filter](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1#filtering) and the HTTP session, without a security framework. It is based on an [answer by BalusC on Stack Overflow](https://stackoverflow.com/a/3842060), and builds on the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with a login page, a home page that only logged-in
 
 ## What You Need
 
-* About 15 minutes
+* About 13 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

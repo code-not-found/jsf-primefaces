@@ -1,5 +1,7 @@
 # PrimeFaces on Apache Tomcat Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-apache-tomcat/)._
+
 This guide walks you through the process of building a [PrimeFaces](https://www.primefaces.org/) application for [Jakarta Faces](https://jakarta.ee/specifications/faces/4.1/) without Spring Boot, as a WAR file that runs on [Apache Tomcat](https://tomcat.apache.org/). It shows what Spring Boot and JoinFaces did for us in the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md): adding a Faces implementation and a dependency injection container to the application.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the Hello World page as a plain Jakarta EE web application, with 
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

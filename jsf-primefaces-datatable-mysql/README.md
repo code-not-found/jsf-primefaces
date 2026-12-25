@@ -1,5 +1,7 @@
 # PrimeFaces DataTable with MySQL Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-datatable-mysql/)._
+
 This guide walks you through the process of showing rows from a [MySQL](https://www.mysql.com/) database in a [PrimeFaces](https://www.primefaces.org/) `DataTable`. MySQL runs in Docker: [Docker Compose](https://docs.docker.com/compose/) starts it when you run the application, and [Testcontainers](https://testcontainers.com/) starts it for the test. It builds on the [PrimeFaces DataTable Example](../jsf-primefaces-datatable/README.md), which uses an in-memory H2 database.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the sortable, filterable and pageable table of cars of the DataTa
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * [Docker](https://docs.docker.com/get-docker/), for example Docker Desktop, to run MySQL. Without Docker, the application doesn't start and the tests are skipped.
