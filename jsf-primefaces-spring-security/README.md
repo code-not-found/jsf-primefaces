@@ -1,5 +1,7 @@
 # PrimeFaces Spring Security Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-spring-security/)._
+
 This guide walks you through the process of securing a [PrimeFaces](https://www.primefaces.org/) application with [Spring Security](https://spring.io/projects/spring-security): a login page built with PrimeFaces components, users with different roles, page content that depends on the role, and a logout button. It builds on the [PrimeFaces Welcome Page Redirect Example](../jsf-primefaces-welcome-page-redirect/README.md).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application in which every page needs a logged-in user. A Prim
 
 ## What You Need
 
-* About 15 minutes
+* About 14 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

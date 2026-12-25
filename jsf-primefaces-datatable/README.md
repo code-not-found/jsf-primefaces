@@ -1,5 +1,7 @@
 # PrimeFaces DataTable Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-datatable/)._
+
 This guide walks you through the process of showing rows from a database in a [PrimeFaces](https://www.primefaces.org/) `DataTable`, with sorting, filtering and pagination. The data comes from an embedded [H2](https://www.h2database.com/html/main.html) database through [Spring Data JPA](https://spring.io/projects/spring-data-jpa). It builds on the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a page with a table of cars that the application loads from a dat
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

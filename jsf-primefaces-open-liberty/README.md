@@ -1,5 +1,7 @@
 # PrimeFaces on Open Liberty Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-open-liberty/)._
+
 This guide walks you through the process of running a [PrimeFaces](https://www.primefaces.org/) application on [Open Liberty](https://openliberty.io/), the open source Jakarta EE application server from IBM. Like WildFly, Open Liberty provides Jakarta Faces and CDI itself, but it uses a different Faces implementation, Apache MyFaces, and you choose its parts in a small `server.xml`.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the Hello World page of the [PrimeFaces on Apache Tomcat Example]
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

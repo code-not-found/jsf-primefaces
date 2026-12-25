@@ -1,5 +1,7 @@
 # PrimeFaces Hello World Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-hello-world/)._
+
 This guide walks you through the process of building a web page with [PrimeFaces](https://www.primefaces.org/) components for [Jakarta Faces](https://jakarta.ee/specifications/faces/4.1/), running on [Spring Boot](https://spring.io/projects/spring-boot) with [JoinFaces](https://github.com/joinfaces/joinfaces) and built with [Maven](https://maven.apache.org/). It is the starting point for the other tutorials in this repository, so it is a good place to begin if you are new to PrimeFaces.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a page with two input fields and a button. When you click the but
 
 ## What You Need
 
-* About 15 minutes
+* About 13 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

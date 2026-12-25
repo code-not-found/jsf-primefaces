@@ -1,5 +1,7 @@
 # PrimeFaces Welcome Page Redirect Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-welcome-page-redirect/)._
+
 This guide walks you through the process of showing a [PrimeFaces](https://www.primefaces.org/) page when a user opens the root URL of a Spring Boot application, such as `http://localhost:8080/`. It builds on the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will take the Hello World application and make its page the **welcome page**
 
 ## What You Need
 
-* About 15 minutes
+* About 6 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

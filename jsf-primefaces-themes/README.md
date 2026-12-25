@@ -1,5 +1,7 @@
 # PrimeFaces Themes Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-themes/)._
+
 This guide walks you through the process of changing the look of all [PrimeFaces](https://www.primefaces.org/) components with a **theme**, in a Spring Boot application that uses [JoinFaces](https://github.com/joinfaces/joinfaces). It builds on the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will give the Hello World page the PrimeFaces Bootstrap theme, with a single
 
 ## What You Need
 
-* About 15 minutes
+* About 6 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

@@ -1,5 +1,7 @@
 # PrimeFaces on a Standalone Tomcat Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-standalone-tomcat/)._
+
 This guide walks you through the process of packaging a [PrimeFaces](https://www.primefaces.org/) application, built with [Spring Boot](https://spring.io/projects/spring-boot) and [JoinFaces](https://github.com/joinfaces/joinfaces), as a WAR file and deploying it on a standalone [Apache Tomcat](https://tomcat.apache.org/). It is the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md) again, but instead of running on the Tomcat embedded in the application, it runs on a Tomcat that you install yourself, as many companies still do.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a WAR file that you can deploy on Tomcat 11, and that you can als
 
 ## What You Need
 
-* About 15 minutes
+* About 13 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome, for the test. If it is not installed, Selenium downloads a Chrome for Testing build.

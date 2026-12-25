@@ -1,5 +1,7 @@
 # PrimeFaces Selenium Testing Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/jsf-primefaces-unit-testing-selenium/)._
+
 This guide walks you through the process of testing [PrimeFaces](https://www.primefaces.org/) pages with [Selenium](https://www.selenium.dev/), in a way that stays readable when the number of tests grows: a page object that hides the details of the page, and a JUnit extension that starts the browser and saves a screenshot when a test fails. It builds on the [PrimeFaces Hello World Example](../jsf-primefaces-hello-world/README.md), whose test explains the basics of Selenium.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build tests for the Hello World page that only talk about what a user d
 
 ## What You Need
 
-* About 15 minutes
+* About 8 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Google Chrome. If it is not installed, Selenium downloads a Chrome for Testing build.
