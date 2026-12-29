@@ -18,7 +18,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <jakartaee-api.version>11.0.0</jakartaee-api.version>
-    <primefaces.version>16.0.5</primefaces.version>
+    <primefaces.version>16.0.6</primefaces.version>
     <liberty.version>26.0.0.11</liberty.version>
 
     <junit.version>6.1.3</junit.version>
